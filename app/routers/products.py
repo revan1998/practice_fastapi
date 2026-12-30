@@ -1,4 +1,5 @@
-from fastapi import APIRouter
+from fastapi import APIRouter,Depends
+from app.dependencies import get_current_user
 router=APIRouter()
 @router.get("/products")
 def get_products():
@@ -14,7 +15,8 @@ def get_product_id(product_id:int):
     }
 
 @router.post("/products")
-def create_product():
+def create_product(user=Depends(get_current_user)):
     return {
-        "msg":"product created"
+        "msg":"product created",
+        "user":user
     }
